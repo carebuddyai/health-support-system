@@ -1,28 +1,97 @@
+
 {% extends "base.html" %}
+
 {% block content %}
-<!-- #RECORDS - Display all records stored in GitHub CSV -->
-<h2>Previous Records</h2>
+
+<!-- #RECORDS PAGE - Display saved records -->
+<div class="page-heading">
+    <p class="eyebrow">HEALTH SUPPORT</p>
+    <h1>Previous Records</h1>
+    <p class="hero-subtitle">
+        View the responses saved by the website.
+    </p>
+</div>
+
+<!-- #RECORD TOOLS - Download records -->
+<div class="records-tools">
+
+    <p class="small-note">
+        Total records: {{ records|length }}
+    </p>
+
+    <a href="/download" class="button primary">
+        Download CSV
+    </a>
+
+</div>
+
+<!-- #ERROR - Display storage errors -->
 {% if error %}
-    <p>{{ error }}</p>
+    <div class="warning-box">
+        {{ error }}
+    </div>
 {% endif %}
-<p><a href="/download"><button>Download CSV</button></a></p>
-<table border="1" cellpadding="8">
-    <tr>
-        <th>Timestamp</th>
-        <th>Record ID</th>
-        <th>Symptoms</th>
-        <th>Category</th>
-    </tr>
+
+<!-- #RECORD LIST - Show each saved record -->
+{% if records %}
+
     {% for record in records %}
-        <tr>
-            <td>{{ record["Timestamp"] }}</td>
-            <td>{{ record["Record_ID"] }}</td>
-            <td>{{ record["Symptoms"] }}</td>
-            <td>{{ record["Category"] }}</td>
-        </tr>
+
+        <div class="card record-card">
+
+            <div class="record-top">
+
+                <div>
+                    <span class="checkin">
+                        {{ record["Record_ID"] }}
+                    </span>
+
+                    <h2>Health Record</h2>
+
+                    <p class="muted">
+                        {{ record["Timestamp"] }}
+                    </p>
+                </div>
+
+                <span class="badge">
+                    Saved
+                </span>
+
+            </div>
+
+            <div class="record-details">
+
+                <p>
+                    <strong>Symptoms:</strong>
+                    {{ record["Symptoms"] }}
+                </p>
+
+                <p>
+                    <strong>Predicted Category:</strong>
+                    {{ record["Category"] }}
+                </p>
+
+            </div>
+
+        </div>
+
     {% endfor %}
-</table>
-{% if not records and not error %}
-    <p>No records have been saved yet.</p>
+
+{% elif not error %}
+
+    <!-- #EMPTY - Show when no records exist -->
+    <div class="card empty">
+        <div class="big-emoji">📋</div>
+        <h2>No Records Yet</h2>
+        <p class="small-note">
+            Submitted responses will appear here.
+        </p>
+
+        <a href="/help" class="button primary">
+            Get Help
+        </a>
+    </div>
+
 {% endif %}
+
 {% endblock %}
