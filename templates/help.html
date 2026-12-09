@@ -1,58 +1,70 @@
-
 {% extends "base.html" %}
 
 {% block content %}
 
-<!-- #GET HELP - Page heading -->
 <div class="page-heading">
     <p class="eyebrow">HEALTH SUPPORT</p>
     <h1>Get Help</h1>
-    <p class="hero-subtitle">
-        Select the symptoms you would like to report.
-    </p>
+    <p class="hero-subtitle">Fill in your details and select the symptoms you are experiencing.</p>
 </div>
 
-<!-- #FORM - Symptom selection -->
 <div class="form-card">
 
-    <h2>Select Your Symptoms</h2>
-
-    <p class="small-note">
-        You can select more than one option.
-    </p>
+    <h2>About You</h2>
 
     <form method="POST">
 
-        <!-- #SYMPTOMS - Display symptom checkboxes -->
-        <div class="symptom-grid">
+        <label for="name"><strong>Your Name</strong></label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required
+               style="width:100%;padding:12px;margin:8px 0 18px;border:1px solid #cbd5e1;border-radius:8px;">
 
+        <label for="student_class"><strong>Your Class</strong></label>
+        <input type="text" id="student_class" name="student_class" placeholder="Example: 12 A" required
+               style="width:100%;padding:12px;margin:8px 0 22px;border:1px solid #cbd5e1;border-radius:8px;">
+
+        <h2>Select Your Symptoms</h2>
+        <p class="small-note">You can select more than one option.</p>
+
+        {% set emojis = {
+            "Fever": "🤒",
+            "Headache": "🤕",
+            "Cough": "😷",
+            "Sore throat": "🗣️",
+            "Stomach pain": "🤢",
+            "Vomiting": "🤮",
+            "Diarrhea": "🚽",
+            "Dizziness": "😵",
+            "Rash": "🔴",
+            "Cold": "🤧",
+            "Body pain": "🩹",
+            "Toothache": "🦷"
+        } %}
+
+        <div class="symptom-grid">
             {% for symptom in symptoms %}
                 <label class="checkbox-card">
-                    <input
-                        type="checkbox"
-                        name="symptoms"
-                        value="{{ symptom }}"
-                    >
-                    {{ symptom.replace("_", " ")|title }}
+                    <input type="checkbox" name="symptoms" value="{{ symptom }}">
+                    {{ emojis.get(symptom, "🩺") }} {{ symptom }}
                 </label>
             {% endfor %}
-
         </div>
 
-        <!-- #SUBMIT - Send selected symptoms -->
-        <div class="form-actions">
-            <button type="submit" class="button primary">
-                Submit Symptoms
-            </button>
+        <h2 style="margin-top:25px;">Any Other Symptoms?</h2>
+        <p class="small-note">Mention anything else you would like the medical-room staff to know.</p>
 
-            <a href="/" class="button secondary">
-                Back to Home
-            </a>
+        <textarea
+            name="other_symptoms"
+            rows="4"
+            placeholder="Write anything else here..."
+            style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;resize:vertical;"
+        ></textarea>
+
+        <div class="form-actions">
+            <button type="submit" class="button primary">Submit Details</button>
+            <a href="/" class="button secondary">Back to Home</a>
         </div>
 
     </form>
-
 </div>
 
 {% endblock %}
-
