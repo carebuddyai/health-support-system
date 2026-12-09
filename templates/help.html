@@ -1,19 +1,58 @@
+
 {% extends "base.html" %}
+
 {% block content %}
-<!-- #GET HELP - One-step symptom form -->
-<h2>Get Help</h2>
-<p>Select the symptoms to demonstrate the project.</p>
-<form method="POST">
-    <!-- #SYMPTOM OPTIONS - Show symptom checkboxes -->
-    {% for symptom in symptoms %}
-        <p>
-            <label>
-                <input type="checkbox" name="symptoms" value="{{ symptom }}">
-                {{ symptom }}
-            </label>
-        </p>
-    {% endfor %}
-    <!-- #SUBMIT - Send selected symptoms to Flask -->
-    <button type="submit">Submit</button>
-</form>
+
+<!-- #GET HELP - Page heading -->
+<div class="page-heading">
+    <p class="eyebrow">HEALTH SUPPORT</p>
+    <h1>Get Help</h1>
+    <p class="hero-subtitle">
+        Select the symptoms you would like to report.
+    </p>
+</div>
+
+<!-- #FORM - Symptom selection -->
+<div class="form-card">
+
+    <h2>Select Your Symptoms</h2>
+
+    <p class="small-note">
+        You can select more than one option.
+    </p>
+
+    <form method="POST">
+
+        <!-- #SYMPTOMS - Display symptom checkboxes -->
+        <div class="symptom-grid">
+
+            {% for symptom in symptoms %}
+                <label class="checkbox-card">
+                    <input
+                        type="checkbox"
+                        name="symptoms"
+                        value="{{ symptom }}"
+                    >
+                    {{ symptom.replace("_", " ")|title }}
+                </label>
+            {% endfor %}
+
+        </div>
+
+        <!-- #SUBMIT - Send selected symptoms -->
+        <div class="form-actions">
+            <button type="submit" class="button primary">
+                Submit Symptoms
+            </button>
+
+            <a href="/" class="button secondary">
+                Back to Home
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
 {% endblock %}
+
