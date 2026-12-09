@@ -269,7 +269,10 @@ def help_page():
 
         # #CREATE CHECK-IN NUMBER - Generate a reference number for this visit
         now = datetime.now()
-        checkin_number = "HSS-" + now.strftime("%y%m%d%H%M%S%f")
+        # #CHECK-IN NUMBER - Give each new record the next serial number
+        csv_text, file_sha = get_records()
+        existing_records = list(csv.DictReader(io.StringIO(csv_text)))
+        checkin_number = str(len(existing_records) + 1)
 
         # #PREPARE RECORD - Store the submitted details
         record = {
