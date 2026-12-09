@@ -25,7 +25,7 @@ SYMPTOMS = [
 ]
 
 # #RAW DATA FILE - Keep this CSV in the same folder as app.py
-TRAINING_FILE = "training_data_raw.csv"
+TRAINING_FILE = os.path.join(os.path.dirname(__file__), "training_data_raw.csv")
 
 # #GITHUB SETTINGS - Read these private values from Render environment settings
 GITHUB_OWNER = os.environ.get("GITHUB_OWNER")
