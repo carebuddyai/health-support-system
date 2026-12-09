@@ -1,9 +1,57 @@
+
 {% extends "base.html" %}
+
 {% block content %}
-<!-- #HOME PAGE - Welcome section -->
-<h2>Welcome</h2>
-<p>Health Support System for Medical Rooms</p>
-<p>A simple school project demonstrating data processing and machine learning.</p>
-<a href="/help"><button>Get Help</button></a>
-<a href="/records"><button>View Records</button></a>
+
+<!-- #HOME PAGE - Main welcome section -->
+<section class="hero">
+
+    <!-- #WELCOME - Website introduction -->
+    <div class="hero-text">
+
+        <p class="eyebrow">SCHOOL AI PROJECT</p>
+
+        <h1>Welcome to Health Support System</h1>
+
+        <p class="hero-subtitle">
+            A simple Health Support System for School Medical Rooms.
+        </p>
+
+        <p>
+            This project demonstrates how data processing and
+            machine learning can be used to organise basic symptom
+            information.
+        </p>
+
+        <!-- #BUTTONS - Open the website features -->
+        <div class="hero-buttons">
+
+            <a href="/help" class="button primary">
+                Get Help
+            </a>
+
+            <a href="/records" class="button secondary">
+                View Records
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- #WELCOME CARD - Decorative section -->
+    <div class="hero-card">
+
+        <div class="big-emoji">🏥</div>
+
+        <h2>Health Support</h2>
+
+        <p class="small-note">
+            A student project demonstrating
+            basic machine learning and data processing.
+        </p>
+
+    </div>
+
+</section>
+
 {% endblock %}
