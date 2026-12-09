@@ -1,30 +1,57 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Health Support System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- #CONNECT - Load the website CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
-    <!-- #HEADER - Website title -->
-    <h1>Health Support System</h1>
 
-    <!-- #NAVIGATION - Move between website pages -->
-    <a href="/">Home</a> |
-    <a href="/help">Get Help</a> |
-    <a href="/records">View Records</a>
-    <hr>
+    <!-- #HEADER - Website title and navigation -->
+    <header>
+        <div class="header-inner">
 
-    <!-- #MESSAGES - Show form or storage messages -->
-    {% with messages = get_flashed_messages() %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+            <a href="/" class="brand">
+                <span class="brand-icon">🏥</span>
+                <span>
+                    <strong>Health Support System</strong>
+                    <small>For School Medical Rooms</small>
+                </span>
+            </a>
 
-    <!-- #PAGE CONTENT - Insert the selected page -->
-    {% block content %}{% endblock %}
+            <!-- #NAVIGATION - Move between pages -->
+            <nav>
+                <a href="/">Home</a>
+                <a href="/help">Get Help</a>
+                <a href="/records">View Records</a>
+            </nav>
 
-    <hr>
+        </div>
+    </header>
+
+    <!-- #MESSAGES - Display website messages -->
+    <main>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="warning-box">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- #PAGE CONTENT - Display the selected page -->
+        {% block content %}{% endblock %}
+
+    </main>
+
     <!-- #FOOTER - Project footer -->
-    <p>School AI Project</p>
+    <footer>
+        School AI Project
+    </footer>
+
 </body>
 </html>
+
