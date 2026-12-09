@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Support System</title>
+</head>
+<body>
+    <!-- #HEADER - Website title -->
+    <h1>Health Support System</h1>
+
+    <!-- #NAVIGATION - Move between website pages -->
+    <a href="/">Home</a> |
+    <a href="/help">Get Help</a> |
+    <a href="/records">View Records</a>
+    <hr>
+
+    <!-- #MESSAGES - Show form or storage messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- #PAGE CONTENT - Insert the selected page -->
+    {% block content %}{% endblock %}
+
+    <hr>
+    <!-- #FOOTER - Project footer -->
+    <p>School AI Project</p>
+</body>
+</html>

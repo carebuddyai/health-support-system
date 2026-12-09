@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- #GET HELP - One-step symptom form -->
+<h2>Get Help</h2>
+<p>Select the symptoms to demonstrate the project.</p>
+<form method="POST">
+    <!-- #SYMPTOM OPTIONS - Show symptom checkboxes -->
+    {% for symptom in symptoms %}
+        <p>
+            <label>
+                <input type="checkbox" name="symptoms" value="{{ symptom }}">
+                {{ symptom }}
+            </label>
+        </p>
+    {% endfor %}
+    <!-- #SUBMIT - Send selected symptoms to Flask -->
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}

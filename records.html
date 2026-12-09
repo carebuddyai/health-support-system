@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- #RECORDS - Display all records stored in GitHub CSV -->
+<h2>Previous Records</h2>
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+<p><a href="/download"><button>Download CSV</button></a></p>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Timestamp</th>
+        <th>Record ID</th>
+        <th>Symptoms</th>
+        <th>Category</th>
+    </tr>
+    {% for record in records %}
+        <tr>
+            <td>{{ record["Timestamp"] }}</td>
+            <td>{{ record["Record_ID"] }}</td>
+            <td>{{ record["Symptoms"] }}</td>
+            <td>{{ record["Category"] }}</td>
+        </tr>
+    {% endfor %}
+</table>
+{% if not records and not error %}
+    <p>No records have been saved yet.</p>
+{% endif %}
+{% endblock %}

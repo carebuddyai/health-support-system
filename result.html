@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- #RESULT - Show the model's broad category -->
+<h2>Result</h2>
+<p><b>Selected symptoms:</b> {{ symptoms }}</p>
+<p><b>Predicted category:</b> {{ category }}</p>
+<p>This is a classroom machine-learning demonstration, not a medical diagnosis.</p>
+<a href="/help"><button>Submit Another Response</button></a>
+<a href="/records"><button>View Records</button></a>
+{% endblock %}
