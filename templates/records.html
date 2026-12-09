@@ -1,38 +1,22 @@
-
 {% extends "base.html" %}
 
 {% block content %}
 
-<!-- #RECORDS PAGE - Display saved records -->
 <div class="page-heading">
     <p class="eyebrow">HEALTH SUPPORT</p>
     <h1>Previous Records</h1>
-    <p class="hero-subtitle">
-        View the responses saved by the website.
-    </p>
+    <p class="hero-subtitle">View the responses saved by the website.</p>
 </div>
 
-<!-- #RECORD TOOLS - Download records -->
 <div class="records-tools">
-
-    <p class="small-note">
-        Total records: {{ records|length }}
-    </p>
-
-    <a href="/download" class="button primary">
-        Download CSV
-    </a>
-
+    <p class="small-note">Total records: {{ records|length }}</p>
+    <a href="/download" class="button primary">Download CSV</a>
 </div>
 
-<!-- #ERROR - Display storage errors -->
 {% if error %}
-    <div class="warning-box">
-        {{ error }}
-    </div>
+    <div class="warning-box">{{ error }}</div>
 {% endif %}
 
-<!-- #RECORD LIST - Show each saved record -->
 {% if records %}
 
     {% for record in records %}
@@ -40,37 +24,26 @@
         <div class="card record-card">
 
             <div class="record-top">
-
                 <div>
                     <span class="checkin">
                         {{ record["Record_ID"] }}
                     </span>
-
-                    <h2>Health Record</h2>
-
-                    <p class="muted">
-                        {{ record["Timestamp"] }}
-                    </p>
+                    <h2>{{ record["Name"] or "Name not available" }}</h2>
+                    <p class="muted">{{ record["Timestamp"] }}</p>
                 </div>
 
-                <span class="badge">
-                    Saved
-                </span>
-
+                <span class="badge">Saved</span>
             </div>
 
             <div class="record-details">
+                <p><strong>Class:</strong> {{ record["Class"] or "Not available" }}</p>
+                <p><strong>Symptoms:</strong> {{ record["Symptoms"] }}</p>
 
-                <p>
-                    <strong>Symptoms:</strong>
-                    {{ record["Symptoms"] }}
-                </p>
+                {% if record["Other_Symptoms"] %}
+                    <p><strong>Other Information:</strong> {{ record["Other_Symptoms"] }}</p>
+                {% endif %}
 
-                <p>
-                    <strong>Predicted Category:</strong>
-                    {{ record["Category"] }}
-                </p>
-
+                <p><strong>Predicted Category:</strong> {{ record["Category"] }}</p>
             </div>
 
         </div>
@@ -79,17 +52,11 @@
 
 {% elif not error %}
 
-    <!-- #EMPTY - Show when no records exist -->
     <div class="card empty">
         <div class="big-emoji">📋</div>
         <h2>No Records Yet</h2>
-        <p class="small-note">
-            Submitted responses will appear here.
-        </p>
-
-        <a href="/help" class="button primary">
-            Get Help
-        </a>
+        <p class="small-note">Submitted responses will appear here.</p>
+        <a href="/help" class="button primary">Get Help</a>
     </div>
 
 {% endif %}
