@@ -1,0 +1,201 @@
+Record_ID,Symptoms,Category
+1,Cough,Respiratory Symptom Group
+2,Stomach pain,Digestive Symptom Group
+3,Rash,Skin Symptom Group
+4,Headache; Sore throat,Pain Symptom Group
+5,Fever,General Symptom Group
+6,Cold; Fever; Sore throat; Cough,Respiratory Symptom Group
+7,Diarrhea,Digestive Symptom Group
+8,Rash,Skin Symptom Group
+9,Headache; Toothache,Pain Symptom Group
+10,Dizziness; Fever,General Symptom Group
+11,Cough; Cold; Fever; Sore throat,Respiratory Symptom Group
+12,Vomiting; Stomach pain; Diarrhea; Sore throat,Digestive Symptom Group
+13,Rash,Skin Symptom Group
+14,Body pain,Pain Symptom Group
+15,Fever; Dizziness,General Symptom Group
+16,Cough; Sore throat; Fever,Respiratory Symptom Group
+17,Stomach pain,Digestive Symptom Group
+18,Rash,Skin Symptom Group
+19,Headache,Pain Symptom Group
+20,Dizziness; Fever; Cold,General Symptom Group
+21,Cold; Sore throat; Fever,Respiratory Symptom Group
+22,Vomiting; Stomach pain; Diarrhea,Digestive Symptom Group
+23,Rash,Skin Symptom Group
+24,Body pain; Headache,Pain Symptom Group
+25,Dizziness; Fever,General Symptom Group
+26,Cold,Respiratory Symptom Group
+27,Vomiting; Stomach pain; Diarrhea,Digestive Symptom Group
+28,Rash,Skin Symptom Group
+29,Toothache,Pain Symptom Group
+30,Dizziness; Fever,General Symptom Group
+31,Fever; Cough,Respiratory Symptom Group
+32,Vomiting; Stomach pain; Diarrhea,Digestive Symptom Group
+33,Rash,Skin Symptom Group
+34,Toothache,Pain Symptom Group
+35,Dizziness,General Symptom Group
+36,Sore throat,Respiratory Symptom Group
+37,Stomach pain; Diarrhea,Digestive Symptom Group
+38,Rash,Skin Symptom Group
+39,Toothache,Pain Symptom Group
+40,Dizziness,General Symptom Group
+41,Sore throat; Fever,Respiratory Symptom Group
+42,Stomach pain; Diarrhea,Digestive Symptom Group
+43,Rash,Skin Symptom Group
+44,Body pain; Headache; Toothache,Pain Symptom Group
+45,Fever; Dizziness,General Symptom Group
+46,Cough,Respiratory Symptom Group
+47,Stomach pain; Fever,Digestive Symptom Group
+48,Rash,Skin Symptom Group
+49,Toothache; Body pain,Pain Symptom Group
+50,Dizziness,General Symptom Group
+51,Fever; Cough; Sore throat; Cold,Respiratory Symptom Group
+52,Vomiting; Diarrhea,Digestive Symptom Group
+53,Rash; Toothache,Skin Symptom Group
+54,Headache; Toothache,Pain Symptom Group
+55,Fever; Dizziness,General Symptom Group
+56,Cold; Cough; Fever; Sore throat; Rash,Respiratory Symptom Group
+57,Stomach pain,Digestive Symptom Group
+58,Rash,Skin Symptom Group
+59,Headache; Body pain,Pain Symptom Group
+60,Dizziness; Diarrhea,General Symptom Group
+61,Fever; Cold; Sore throat,Respiratory Symptom Group
+62,Diarrhea; Vomiting; Stomach pain,Digestive Symptom Group
+63,Rash,Skin Symptom Group
+64,Headache; Body pain; Toothache; Dizziness,Pain Symptom Group
+65,Fever,General Symptom Group
+66,Cold; Headache,Respiratory Symptom Group
+67,Stomach pain; Vomiting; Diarrhea,Digestive Symptom Group
+68,Rash,Skin Symptom Group
+69,Toothache; Body pain,Pain Symptom Group
+70,Dizziness,General Symptom Group
+71,Cold; Sore throat; Fever; Cough,Respiratory Symptom Group
+72,Stomach pain,Digestive Symptom Group
+73,Rash,Skin Symptom Group
+74,Body pain; Headache; Toothache,Pain Symptom Group
+75,Dizziness,General Symptom Group
+76,Sore throat; Fever; Cough; Cold,Respiratory Symptom Group
+77,Stomach pain,Digestive Symptom Group
+78,Rash,Skin Symptom Group
+79,Headache; Body pain; Toothache,Pain Symptom Group
+80,Dizziness; Fever,General Symptom Group
+81,Cough,Respiratory Symptom Group
+82,Stomach pain; Diarrhea,Digestive Symptom Group
+83,Rash,Skin Symptom Group
+84,Toothache; Body pain,Pain Symptom Group
+85,Fever,General Symptom Group
+86,Cough; Cold,Respiratory Symptom Group
+87,Vomiting,Digestive Symptom Group
+88,Rash,Skin Symptom Group
+89,Body pain,Pain Symptom Group
+90,Fever,General Symptom Group
+91,Cold; Cough; Sore throat; Fever,Respiratory Symptom Group
+92,Stomach pain,Digestive Symptom Group
+93,Rash,Skin Symptom Group
+94,Headache; Body pain; Toothache,Pain Symptom Group
+95,Dizziness,General Symptom Group
+96,Cold; Cough; Fever; Sore throat,Respiratory Symptom Group
+97,Stomach pain; Sore throat,Digestive Symptom Group
+98,Rash,Skin Symptom Group
+99,Body pain,Pain Symptom Group
+100,Dizziness; Fever; Stomach pain,General Symptom Group
+101,Sore throat; Cough; Diarrhea,Respiratory Symptom Group
+102,Diarrhea; Vomiting,Digestive Symptom Group
+103,Rash,Skin Symptom Group
+104,Body pain; Diarrhea,Pain Symptom Group
+105,Fever,General Symptom Group
+106,Sore throat,Respiratory Symptom Group
+107,Stomach pain; Vomiting; Diarrhea,Digestive Symptom Group
+108,Rash,Skin Symptom Group
+109,Headache; Toothache; Body pain,Pain Symptom Group
+110,Fever; Dizziness,General Symptom Group
+111,Sore throat,Respiratory Symptom Group
+112,Diarrhea; Vomiting,Digestive Symptom Group
+113,Rash,Skin Symptom Group
+114,Headache; Toothache; Body pain,Pain Symptom Group
+115,Fever; Dizziness,General Symptom Group
+116,Cold; Cough; Sore throat,Respiratory Symptom Group
+117,Diarrhea; Stomach pain,Digestive Symptom Group
+118,Rash,Skin Symptom Group
+119,Headache,Pain Symptom Group
+120,Fever,General Symptom Group
+121,Cold; Sore throat,Respiratory Symptom Group
+122,Diarrhea,Digestive Symptom Group
+123,Rash,Skin Symptom Group
+124,Toothache; Body pain,Pain Symptom Group
+125,Dizziness; Fever,General Symptom Group
+126,Fever; Cold; Cough; Sore throat,Respiratory Symptom Group
+127,Vomiting; Stomach pain; Diarrhea,Digestive Symptom Group
+128,Rash,Skin Symptom Group
+129,Toothache; Headache,Pain Symptom Group
+130,Dizziness,General Symptom Group
+131,Cough; Cold,Respiratory Symptom Group
+132,Vomiting; Diarrhea; Stomach pain,Digestive Symptom Group
+133,Rash,Skin Symptom Group
+134,Toothache; Headache; Body pain,Pain Symptom Group
+135,Dizziness; Fever,General Symptom Group
+136,Cold; Fever; Cough; Sore throat,Respiratory Symptom Group
+137,Vomiting,Digestive Symptom Group
+138,Rash,Skin Symptom Group
+139,Toothache,Pain Symptom Group
+140,Fever; Dizziness,General Symptom Group
+141,Fever; Cough; Diarrhea,Respiratory Symptom Group
+142,Stomach pain; Vomiting,Digestive Symptom Group
+143,Rash,Skin Symptom Group
+144,Body pain; Headache,Pain Symptom Group
+145,Dizziness,General Symptom Group
+146,Cough,Respiratory Symptom Group
+147,Stomach pain,Digestive Symptom Group
+148,Rash,Skin Symptom Group
+149,Headache; Toothache; Body pain,Pain Symptom Group
+150,Fever; Dizziness,General Symptom Group
+151,Sore throat; Cough,Respiratory Symptom Group
+152,Diarrhea; Vomiting,Digestive Symptom Group
+153,Rash,Skin Symptom Group
+154,Headache; Toothache; Body pain,Pain Symptom Group
+155,Fever,General Symptom Group
+156,Sore throat; Cough; Cold; Fever,Respiratory Symptom Group
+157,Stomach pain; Vomiting,Digestive Symptom Group
+158,Rash,Skin Symptom Group
+159,Toothache; Body pain; Headache,Pain Symptom Group
+160,Dizziness; Fever,General Symptom Group
+161,Sore throat,Respiratory Symptom Group
+162,Vomiting,Digestive Symptom Group
+163,Rash; Vomiting,Skin Symptom Group
+164,Body pain,Pain Symptom Group
+165,Dizziness; Fever,General Symptom Group
+166,Cough; Sore throat; Fever; Toothache,Respiratory Symptom Group
+167,Vomiting; Stomach pain,Digestive Symptom Group
+168,Rash,Skin Symptom Group
+169,Body pain,Pain Symptom Group
+170,Dizziness,General Symptom Group
+171,Fever; Sore throat; Cold,Respiratory Symptom Group
+172,Diarrhea; Vomiting; Stomach pain,Digestive Symptom Group
+173,Rash,Skin Symptom Group
+174,Toothache,Pain Symptom Group
+175,Fever,General Symptom Group
+176,Sore throat; Fever; Cold; Cough,Respiratory Symptom Group
+177,Stomach pain; Vomiting,Digestive Symptom Group
+178,Rash,Skin Symptom Group
+179,Toothache,Pain Symptom Group
+180,Dizziness; Fever,General Symptom Group
+181,Fever; Cold; Sore throat,Respiratory Symptom Group
+182,Vomiting,Digestive Symptom Group
+183,Rash,Skin Symptom Group
+184,Body pain; Headache,Pain Symptom Group
+185,Fever,General Symptom Group
+186,Cough; Fever; Sore throat,Respiratory Symptom Group
+187,Diarrhea; Stomach pain,Digestive Symptom Group
+188,Rash,Skin Symptom Group
+189,Toothache; Body pain,Pain Symptom Group
+190,Fever,General Symptom Group
+191,Cold; Fever,Respiratory Symptom Group
+192,Stomach pain,Digestive Symptom Group
+193,Rash; Dizziness,Skin Symptom Group
+194,Toothache; Body pain; Headache; Stomach pain,Pain Symptom Group
+195,Dizziness; Fever,General Symptom Group
+196,Cold; Fever; Cough,Respiratory Symptom Group
+197,Stomach pain; Vomiting; Diarrhea; Cough,Digestive Symptom Group
+198,Rash,Skin Symptom Group
+199,Toothache; Body pain,Pain Symptom Group
+200,Dizziness; Fever,General Symptom Group
