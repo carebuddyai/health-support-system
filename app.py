@@ -39,14 +39,12 @@ def clean_text(text):
 
 # #FEATURE EXTRACTION AND BINARY ENCODING - Convert raw text into 1s and 0s
 def normalize_symptoms(raw_text):
-    # #EXTRACTION - Split the response into separate symptom names
     extracted = [
         clean_text(item)
         for item in raw_text.split(";")
         if clean_text(item)
     ]
 
-    # #BINARY ENCODING - 1 means symptom is present; 0 means absent
     extracted_set = set(extracted)
     binary_values = [
         1 if clean_text(symptom) in extracted_set else 0
@@ -62,23 +60,20 @@ with open(TRAINING_FILE, "r", newline="", encoding="utf-8") as file:
     reader = csv.DictReader(file)
 
     for row in reader:
-        # #RAW EXTRACTION - Get the original symptom text from the CSV
         raw_symptom_text = row["Symptoms"]
-
-        # #CLEANING AND NORMALIZATION - Convert text into binary features
         binary_features = normalize_symptoms(raw_symptom_text)
 
-        # #MODEL INPUT - Store features and their synthetic category
         training_features.append(binary_features)
         training_labels.append(row["Category"])
 
-# #SHOW NORMALIZATION EXAMPLE - Print one complete example in the Render logs
+# #SHOW NORMALIZATION EXAMPLE - Print an example in the Render logs
 with open(TRAINING_FILE, "r", newline="", encoding="utf-8") as file:
     first_record = next(csv.DictReader(file))
     raw_example = first_record["Symptoms"]
     cleaned_example = "; ".join(
         clean_text(item) for item in raw_example.split(";") if clean_text(item)
     )
+
     print("RAW DATA:", raw_example)
     print("CLEANED DATA:", cleaned_example)
     print("EXTRACTED SYMPTOMS:", cleaned_example.split("; "))
@@ -106,6 +101,47 @@ print("Synthetic test accuracy:", round(model_accuracy * 100, 2), "%")
 # #FINAL MODEL - Train the website model on all available synthetic rows
 model.fit(training_features, training_labels)
 
+# #PRECAUTIONS - Show general safety reminders for each predicted group
+def get_precautions(category):
+    advice = {
+        "Respiratory Symptom Group": [
+            "Tell a parent, guardian or school medical-room staff member how you feel.",
+            "Cover coughs and sneezes and wash your hands.",
+            "Avoid sharing bottles, cups or personal items.",
+            "If breathing becomes difficult, get help from an adult immediately."
+        ],
+        "Digestive Symptom Group": [
+            "Tell a parent, guardian or school medical-room staff member about your symptoms.",
+            "Wash your hands carefully, especially after using the toilet.",
+            "Let an adult know if symptoms continue or become worse.",
+            "Do not take medicines without guidance from a parent, guardian or healthcare professional."
+        ],
+        "Skin Symptom Group": [
+            "Tell a parent, guardian or school medical-room staff member about the skin concern.",
+            "Try not to scratch or irritate the affected area.",
+            "Avoid sharing towels or personal items.",
+            "Ask an adult for help if the skin concern spreads or becomes worse."
+        ],
+        "Pain Symptom Group": [
+            "Tell a parent, guardian or school medical-room staff member where you feel pain.",
+            "Avoid activities that make the pain worse.",
+            "Do not take medicines without guidance from a parent, guardian or healthcare professional.",
+            "Get adult help if the pain is severe or getting worse."
+        ],
+        "General Symptom Group": [
+            "Tell a parent, guardian or school medical-room staff member how you feel.",
+            "Take a break from activities if you are feeling unwell.",
+            "Let an adult know if new symptoms appear or existing symptoms become worse.",
+            "Ask an adult for help if you are worried about how you feel."
+        ]
+    }
+
+    return advice.get(category, [
+        "Tell a parent, guardian or school medical-room staff member how you feel.",
+        "Ask an adult for help if your symptoms continue or become worse.",
+        "Do not take medicines without guidance from a responsible adult or healthcare professional."
+    ])
+
 # #GITHUB FILE URL - Address of records.csv in the separate private repository
 def github_file_url():
     return (
@@ -131,6 +167,17 @@ def github_request(method, payload=None):
     with urllib.request.urlopen(req, timeout=20) as response:
         return json.loads(response.read().decode("utf-8"))
 
+# #RECORD HEADERS - Include the new name, class and other-symptom fields
+RECORD_FIELDS = [
+    "Timestamp",
+    "Record_ID",
+    "Name",
+    "Class",
+    "Symptoms",
+    "Other_Symptoms",
+    "Category"
+]
+
 # #READ PERMANENT RECORDS - Download records.csv from GitHub
 def get_records():
     try:
@@ -143,7 +190,7 @@ def get_records():
             raise
 
         # #CREATE FIRST CSV - Add the header row if records.csv does not exist
-        empty_csv = "Timestamp,Record_ID,Symptoms,Category\n"
+        empty_csv = ",".join(RECORD_FIELDS) + "\n"
         payload = {
             "message": "Create records CSV",
             "content": base64.b64encode(empty_csv.encode("utf-8")).decode("utf-8"),
@@ -163,10 +210,7 @@ def save_record(new_record):
         old_rows.append(new_record)
 
         output = io.StringIO()
-        writer = csv.DictWriter(
-            output,
-            fieldnames=["Timestamp", "Record_ID", "Symptoms", "Category"]
-        )
+        writer = csv.DictWriter(output, fieldnames=RECORD_FIELDS)
         writer.writeheader()
         writer.writerows(old_rows)
 
@@ -196,8 +240,20 @@ def home():
 @app.route("/help", methods=["GET", "POST"])
 def help_page():
     if request.method == "POST":
+        # #GET STUDENT DETAILS - Read name and class from the form
+        name = request.form.get("name", "").strip()
+        student_class = request.form.get("student_class", "").strip()
+
+        # #GET SYMPTOMS - Read the selected symptom buttons
         chosen = request.form.getlist("symptoms")
         chosen = [item for item in chosen if item in SYMPTOMS]
+
+        # #GET OTHER INFORMATION - Read the optional text box
+        other_symptoms = request.form.get("other_symptoms", "").strip()
+
+        if not name or not student_class:
+            flash("Please enter your name and class.")
+            return redirect(url_for("help_page"))
 
         if not chosen:
             flash("Please select at least one symptom.")
@@ -211,11 +267,18 @@ def help_page():
         # #PREDICT CATEGORY - Produce a school-project classification
         predicted_category = model.predict([binary_features])[0]
 
-        # #PREPARE RECORD - Store the raw selected symptom words
+        # #CREATE CHECK-IN NUMBER - Generate a reference number for this visit
+        now = datetime.now()
+        checkin_number = "HSS-" + now.strftime("%y%m%d%H%M%S%f")
+
+        # #PREPARE RECORD - Store the submitted details
         record = {
-            "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "Record_ID": datetime.now().strftime("%Y%m%d%H%M%S%f"),
+            "Timestamp": now.strftime("%Y-%m-%d %H:%M:%S"),
+            "Record_ID": checkin_number,
+            "Name": name,
+            "Class": student_class,
             "Symptoms": raw_text,
+            "Other_Symptoms": other_symptoms,
             "Category": predicted_category
         }
 
@@ -227,10 +290,16 @@ def help_page():
             flash("The record could not be saved. Please try again.")
             return redirect(url_for("help_page"))
 
+        # #SHOW RESULT - Display the category, precautions and check-in number
         return render_template(
             "result.html",
+            name=name,
+            student_class=student_class,
+            checkin_number=checkin_number,
             category=predicted_category,
-            symptoms=raw_text
+            symptoms=raw_text,
+            other_symptoms=other_symptoms,
+            precautions=get_precautions(predicted_category)
         )
 
     return render_template("help.html", symptoms=SYMPTOMS)
