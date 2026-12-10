@@ -90,7 +90,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # #MODEL TRAINING - Train a simple Decision Tree
-model = DecisionTreeClassifier(max_depth=5, random_state=42)
+model = DecisionTreeClassifier(max_depth=8, random_state=42)
 model.fit(X_train, y_train)
 
 # #MODEL EVALUATION - Calculate accuracy on the synthetic test split
